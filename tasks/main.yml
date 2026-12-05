@@ -37,6 +37,9 @@
 
 - name: "Manage SSH Service with WSL compatibility"
   block:
+    - name: "Gather service facts"
+      ansible.builtin.service_facts:
+
     - name: "Start SSH Service"
       service:
         name: "{{ openssh_sshd_service }}"
@@ -61,6 +64,20 @@
       when: not ssh_server_enabled | default(True) | bool
       register: ssh_service_stop
       failed_when: false
+
+    - name: "Check for the SSH socket unit"
+      ansible.builtin.stat:
+        path: "/lib/systemd/system/{{ openssh_sshd_service }}.socket"
+      register: ssh_socket_unit
+
+    - name: "Stop SSH Socket"
+      ansible.builtin.systemd:
+        name: "{{ openssh_sshd_service }}.socket"
+        state: stopped
+        enabled: false
+      when:
+        - not ssh_server_enabled | default(True) | bool
+        - ssh_socket_unit.stat.exists
 
     - name: "Manual service stop if service module fails (WSL compatibility)"
       shell: "service {{ openssh_sshd_service }} stop"

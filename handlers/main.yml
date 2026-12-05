@@ -5,3 +5,4 @@
     name: "{{ openssh_sshd_service }}"
     state: restarted
     enabled: true
+  when: ssh_server_enabled | default(True) | bool
