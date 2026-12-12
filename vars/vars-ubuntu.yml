@@ -1,7 +1,25 @@
 ---
+# Algorithms available to every supported Ubuntu release
 
-openssh_packages:
- - "openssh-server{% if ssh_version not in ['', 'latest'] %}-{{ ssh_version }}{% endif %}"
- - "openssh-client{% if ssh_version not in ['', 'latest'] %}-{{ ssh_version }}{% endif %}"
+sshd_Ciphers:
+  - aes256-gcm@openssh.com
+  - chacha20-poly1305@openssh.com
+  - aes256-ctr
+  - aes128-gcm@openssh.com
+  - aes128-ctr
 
-openssh_sshd_service: ssh
+sshd_MACs:
+  - hmac-sha2-512-etm@openssh.com
+  - hmac-sha2-512
+  - hmac-sha2-256-etm@openssh.com
+  - hmac-sha2-256
+
+sshd_HostKeyAlgorithms:
+  - rsa-sha2-512
+  - rsa-sha2-256
+
+# ssh-ed25519 stays accepted until the user keys are rotated to RSA
+sshd_PubkeyAcceptedAlgorithms:
+  - rsa-sha2-512
+  - rsa-sha2-256
+  - ssh-ed25519

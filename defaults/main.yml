@@ -503,6 +503,15 @@ sshd_AcceptEnv: [ LANG, LC_CTYPE, LC_NUMERIC, LC_TIME, LC_COLLATE, LC_MONETARY,
 # considered safer and their use recommended. The default is:
 #sshd_MACs: [ hmac-sha1, umac-64@openssh.com, hmac-ripemd160 ]
 
+# Specifies the host key algorithms that the server offers. The list of
+# available algorithms may be obtained using the -Q option of ssh(1).
+#sshd_HostKeyAlgorithms: [ rsa-sha2-512, rsa-sha2-256, ssh-ed25519 ]
+
+# Specifies the signature algorithms that will be accepted for public key
+# authentication. The list of available algorithms may be obtained using the
+# -Q option of ssh(1).
+#sshd_PubkeyAcceptedAlgorithms: [ rsa-sha2-512, rsa-sha2-256, ssh-ed25519 ]
+
 #
 # Forwarding
 #

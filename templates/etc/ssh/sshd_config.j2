@@ -566,6 +566,19 @@ KexAlgorithms {{ sshd_KexAlgorithms | join(',') }}
 MACs {{ sshd_MACs | join(',') }}
 
 {% endif %}
+{% if sshd_HostKeyAlgorithms is defined and sshd_HostKeyAlgorithms != [] %}
+# Specifies the host key algorithms that the server offers.
+# The list of available algorithms may be obtained using the -Q option of ssh(1).
+HostKeyAlgorithms {{ sshd_HostKeyAlgorithms | join(',') }}
+
+{% endif %}
+{% if sshd_PubkeyAcceptedAlgorithms is defined and sshd_PubkeyAcceptedAlgorithms != [] %}
+# Specifies the signature algorithms that will be accepted for public key
+# authentication. The list of available algorithms may be obtained using the
+# -Q option of ssh(1).
+PubkeyAcceptedAlgorithms {{ sshd_PubkeyAcceptedAlgorithms | join(',') }}
+
+{% endif %}
 ## Forwarding ##
 
 {% if sshd_AllowAgentForwarding is defined and sshd_AllowAgentForwarding != '' %}
