@@ -14,9 +14,15 @@
   ansible.builtin.include_vars: "{{ lookup('first_found', files) }}"
   vars:
     files:
-      - "vars/vars-{{ ansible_distribution | lower }}-{{ ansible_distribution_major_version }}.yml"
-      - "vars/vars-{{ ansible_distribution | lower }}.yml"
-      - "vars/vars-{{ ansible_os_family | lower }}.yml"
+      - "vars/{{ ansible_distribution | lower }}/vars.yml"
+      - "vars/{{ ansible_os_family | lower }}/vars.yml"
+  tags: openssh
+
+- name: "Load Release Variables"
+  ansible.builtin.include_vars: "{{ release_vars }}"
+  vars:
+    release_vars: "vars/{{ ansible_distribution | lower }}/vars-{{ ansible_distribution_major_version }}.yml"
+  when: (role_path ~ '/' ~ release_vars) is exists
   tags: openssh
 
 - name: "Install OpenSSH Packages with WSL compatibility"
