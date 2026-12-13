@@ -23,7 +23,7 @@ sshd_HostKeyAlgorithms:
   - rsa-sha2-512
   - rsa-sha2-256
 
-# ssh-ed25519 stays accepted until the user keys are rotated to RSA
+# ssh-ed25519 stays accepted while the KeePass identity is still Ed25519
 sshd_PubkeyAcceptedAlgorithms:
   - rsa-sha2-512
   - rsa-sha2-256

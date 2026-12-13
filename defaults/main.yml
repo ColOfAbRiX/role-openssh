@@ -15,8 +15,6 @@ ssh_config_path: /etc/ssh
 # Definition of the SSH Server Keys
 ssh_host_keys:
  - name: ssh_host_rsa_key
- - name: ssh_host_ed25519_key
- - name: ssh_host_ecdsa_key
 
 # List of the Authorized Keys file
 ssh_authkeys_files:
